@@ -2,12 +2,16 @@ const express = require("express");
 
 const app = express();
 
-// Middleware
 app.use(express.json());
 
-// Home Route
+const authRoutes = require("./routes/authRoutes");
+
+app.use("/api/auth", authRoutes);
+
 app.get("/", (req, res) => {
-    res.send("Smart Placement Portal Backend Running 🚀");
+  res.send("Smart Placement Portal Backend Running 🚀");
 });
+
+module.exports = app;
 
 module.exports = app;
